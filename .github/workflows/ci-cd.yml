@@ -112,7 +112,7 @@ jobs:
         with:
           sarif_file: trivy-image.sarif
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.9.8
       - uses: azure/setup-helm@v4
