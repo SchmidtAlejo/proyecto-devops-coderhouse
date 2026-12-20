@@ -36,7 +36,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run test:ci
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: app/coverage/
@@ -185,7 +185,7 @@ jobs:
           kubectl get all,ingress,hpa -n devops-pf -o wide | tee evidence/k8s-status.txt
           kubectl top pods -n devops-pf 2>/dev/null | tee evidence/kubectl-top.txt || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: deploy-evidence
