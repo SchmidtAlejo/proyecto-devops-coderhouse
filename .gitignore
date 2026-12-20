@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+app/node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform/terraform.tfvars
+!terraform/terraform.tfvars.example
+!terraform/envs/*.tfvars
+
+# Docker
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+app/coverage/
+
+# Evidence temp
+docs/evidencias/*.tmp
