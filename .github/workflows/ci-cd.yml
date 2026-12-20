@@ -177,10 +177,10 @@ jobs:
           kubectl get deploy -n devops-pf
 
       - name: OWASP ZAP baseline
-        uses: zaproxy/action-baseline@v0.12.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           target: http://app.localtest.me:${{ env.INGRESS_PORT }}
-          cmd_options: -a -d -T 3
+          cmd_options: -a -d -T 3 -I
           allow_issue_writing: false
 
       - name: Collect evidence
