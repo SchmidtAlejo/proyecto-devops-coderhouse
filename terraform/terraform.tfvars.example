@@ -1,0 +1,8 @@
+cluster_name             = "devops-pf"
+kubernetes_version       = "v1.31.2"
+worker_nodes             = 1
+ingress_http_host_port   = 8080
+ingress_https_host_port  = 8443
+app_namespace            = "devops-pf"
+grafana_admin_password   = "use-a-strong-password"
+install_monitoring_stack = true
