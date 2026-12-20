@@ -139,7 +139,8 @@ jobs:
 
       - name: Configure kubectl
         run: |
-          echo "KUBECONFIG=$HOME/.kube/kind-${{ env.CLUSTER_NAME }}" >> "$GITHUB_ENV"
+          export KUBECONFIG="$HOME/.kube/kind-${{ env.CLUSTER_NAME }}"
+          echo "KUBECONFIG=$KUBECONFIG" >> "$GITHUB_ENV"
           kubectl cluster-info
           kubectl wait --for=condition=available deployment/ingress-nginx-controller -n ingress-nginx --timeout=300s
 
