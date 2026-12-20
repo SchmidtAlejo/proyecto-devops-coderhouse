@@ -23,3 +23,7 @@ down:
 load:
 	chmod +x scripts/load-test.sh
 	./scripts/load-test.sh
+
+diagnose:
+	chmod +x scripts/diagnose.sh
+	./scripts/diagnose.sh

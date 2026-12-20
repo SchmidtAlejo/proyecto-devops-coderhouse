@@ -31,7 +31,8 @@ flowchart TB
 Instalación sugerida (macOS):
 
 ```bash
-brew install kind kubectl helm terraform kustomize
+brew tap hashicorp/tap
+brew install hashicorp/tap/terraform kind helm kustomize kubectl
 ```
 
 ## Ejecución local — solo aplicación

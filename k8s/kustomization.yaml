@@ -4,22 +4,22 @@ kind: Kustomization
 namespace: devops-pf
 
 labels:
-  - pairs:
-      app.kubernetes.io/name: devops-pf-api
-      app.kubernetes.io/part-of: devops-pf
+- pairs:
+    app.kubernetes.io/name: devops-pf-api
+    app.kubernetes.io/part-of: devops-pf
 
 resources:
-  - deployment.yaml
-  - service.yaml
-  - ingress.yaml
-  - hpa.yaml
-  - pdb.yaml
-  - servicemonitor.yaml
-  - prometheusrule.yaml
-  - grafana-dashboard-configmap.yaml
-  - finops-cronjobs.yaml
+- deployment.yaml
+- service.yaml
+- ingress.yaml
+- hpa.yaml
+- pdb.yaml
+- servicemonitor.yaml
+- prometheusrule.yaml
+- grafana-dashboard-configmap.yaml
+- finops-cronjobs.yaml
 
 images:
-  - name: devops-pf-api
-    newName: devops-pf-api
-    newTag: latest
+- name: devops-pf-api
+  newName: devops-pf-api
+  newTag: local

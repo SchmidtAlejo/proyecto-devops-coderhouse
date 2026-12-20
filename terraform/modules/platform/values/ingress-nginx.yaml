@@ -1,0 +1,29 @@
+controller:
+  ingressClassResource:
+    default: true
+  watchIngressWithoutClass: true
+
+  hostPort:
+    enabled: true
+    ports:
+      http: 80
+      https: 443
+
+  service:
+    type: NodePort
+
+  nodeSelector:
+    ingress-ready: "true"
+
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Equal
+      effect: NoSchedule
+    - key: node-role.kubernetes.io/master
+      operator: Equal
+      effect: NoSchedule
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 90Mi

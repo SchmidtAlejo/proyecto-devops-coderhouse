@@ -52,26 +52,9 @@ resource "helm_release" "ingress_nginx" {
   namespace        = "ingress-nginx"
   create_namespace = true
   version          = "4.11.3"
+  wait             = true
 
-  set {
-    name  = "controller.ingressClassResource.default"
-    value = "true"
-  }
-
-  set {
-    name  = "controller.watchIngressWithoutClass"
-    value = "true"
-  }
-
-  set {
-    name  = "controller.resources.requests.cpu"
-    value = "50m"
-  }
-
-  set {
-    name  = "controller.resources.requests.memory"
-    value = "90Mi"
-  }
+  values = [file("${path.module}/values/ingress-nginx.yaml")]
 }
 
 resource "helm_release" "metrics_server" {
