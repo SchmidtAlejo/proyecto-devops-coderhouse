@@ -2,24 +2,23 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: finops-scaler
+  namespace: devops-pf
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: finops-scaler
+  namespace: devops-pf
 rules:
   - apiGroups: ["apps"]
     resources: ["deployments", "deployments/scale"]
-    verbs: ["get", "patch", "update"]
-  - apiGroups: ["apps"]
-    resources: ["deployments"]
-    resourceNames: ["devops-pf-api"]
     verbs: ["get", "patch"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: finops-scaler
+  namespace: devops-pf
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -27,11 +26,13 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: finops-scaler
+    namespace: devops-pf
 ---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: finops-scale-down
+  namespace: devops-pf
   labels:
     app.kubernetes.io/component: finops
 spec:
@@ -44,18 +45,49 @@ spec:
         spec:
           serviceAccountName: finops-scaler
           restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: kubectl
-              image: bitnami/kubectl:1.31.2
+              image: registry.k8s.io/kubectl:v1.31.2
               command:
-                - /bin/sh
-                - -c
-                - kubectl scale deployment/devops-pf-api --replicas=0 -n devops-pf
+                - kubectl
+                - scale
+                - deployment/devops-pf-api
+                - --replicas=0
+                - -n
+                - devops-pf
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 10001
+                runAsGroup: 10001
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  cpu: 100m
+                  memory: 64Mi
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}
 ---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: finops-scale-up
+  namespace: devops-pf
   labels:
     app.kubernetes.io/component: finops
 spec:
@@ -68,10 +100,40 @@ spec:
         spec:
           serviceAccountName: finops-scaler
           restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: kubectl
-              image: bitnami/kubectl:1.31.2
+              image: registry.k8s.io/kubectl:v1.31.2
               command:
-                - /bin/sh
-                - -c
-                - kubectl scale deployment/devops-pf-api --replicas=2 -n devops-pf
+                - kubectl
+                - scale
+                - deployment/devops-pf-api
+                - --replicas=2
+                - -n
+                - devops-pf
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 10001
+                runAsGroup: 10001
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  cpu: 100m
+                  memory: 64Mi
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}
